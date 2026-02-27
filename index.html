@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คำนวณส่วนต่างปริมาณวัตถุดิบ (MQP)</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #e3f2fd, #ffffff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        width: 350px;
+    }
+    h2 {
+        text-align: center;
+        color: #0d6efd;
+        margin-bottom: 20px;
+    }
+    label {
+        font-weight: bold;
+        font-size: 14px;
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0 15px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+    button {
+        width: 100%;
+        padding: 10px;
+        background-color: #0d6efd;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #0b5ed7;
+    }
+    .result {
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #e7f1ff;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>คำนวณ MQP</h2>
+
+    <label>1. ปริมาณจริงที่ใช้ (AQ)</label>
+    <input type="number" id="aq" placeholder="กรอก AQ">
+
+    <label>2. ปริมาณมาตรฐาน (SQ)</label>
+    <input type="number" id="sq" placeholder="กรอก SQ">
+
+    <label>3. ราคามาตรฐาน (SP)</label>
+    <input type="number" id="sp" placeholder="กรอก SP">
+
+    <label>4. หน่วยนับ</label>
+    <input type="text" id="unit" placeholder="เช่น กิโลกรัม, เมตร">
+
+    <button onclick="calculateMQP()">คำนวณ</button>
+
+    <div class="result" id="result">ผลลัพธ์จะแสดงที่นี่</div>
+</div>
+
+<script>
+function calculateMQP() {
+    let aq = parseFloat(document.getElementById("aq").value);
+    let sq = parseFloat(document.getElementById("sq").value);
+    let sp = parseFloat(document.getElementById("sp").value);
+    let unit = document.getElementById("unit").value;
+
+    if (isNaN(aq) || isNaN(sq) || isNaN(sp)) {
+        document.getElementById("result").innerHTML = "กรุณากรอกตัวเลขให้ครบ";
+        return;
+    }
+
+    let mqp = (aq - sq) * sp;
+
+    let status = mqp > 0 ? "ผลต่างไม่พึงประสงค์ (U)" : 
+                 mqp < 0 ? "ผลต่างพึงประสงค์ (F)" : 
+                 "ไม่มีผลต่าง";
+
+    document.getElementById("result").innerHTML =
+        "MQP = " + mqp.toLocaleString() + " บาท<br>" +
+        "สถานะ: " + status;
+}
+</script>
+
+</body>
+</html>
